@@ -1,4 +1,4 @@
-class BankAccount :
+class BankAccount:
 
     def __init__(self, account_id, owner_name, balance=0):
         """Конструктор: створює акаунт з id, ім'ям власника та балансом."""
@@ -10,7 +10,6 @@ class BankAccount :
         """Деструктор: викликається, коли об'єкт знищується."""
         print(f"Акаунт {self._id} видалено з пам'яті")
 
-    # Функції доступу (геттери)
     @property
     def id(self):
         return self._id
@@ -33,7 +32,6 @@ class BankAccount :
             print("Некоректна сума для поповнення")
             return
         self._balance += amount
-        return
 
     def withdraw(self, amount):
         """Зняття готівки."""
@@ -44,7 +42,6 @@ class BankAccount :
             print("Недостатньо коштів на рахунку")
             return
         self._balance -= amount
-        return
 
 
 class Bank:
@@ -65,7 +62,6 @@ class Bank:
             print(f"Рахунок з id {account.id} вже існує")
             return
         self._accounts.append(account)
-        return
 
     def remove_account(self, account_id):
         """Видаляє акаунт з банку за id."""
@@ -74,7 +70,6 @@ class Bank:
             print(f"Рахунок з id {account_id} не знайдено")
             return
         self._accounts.remove(account)
-        return
 
     def sort_by_balance(self, reverse=False):
         """Сортує акаунти за балансом (reverse=True - за спаданням)."""
